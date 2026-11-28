@@ -1,0 +1,453 @@
+[
+  {
+    "faq_id": "FAQ_REFUND_TIMELINE",
+    "category": "Refund Processing",
+    "canonical_question": "When will I receive my refund after returning an item?",
+    "approved_answer": "Refunds are processed within 5 to 7 business days after the returned item passes our warehouse quality inspection. UPI and card refunds typically reflect within 3 to 5 business days, while net banking may take up to 7 business days.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["refund", "timeline", "days", "bank", "money back"]
+    }
+  },
+  {
+    "faq_id": "FAQ_REFUND_STATUS",
+    "category": "Refund Processing",
+    "canonical_question": "How can I check the status of my initiated refund?",
+    "approved_answer": "You can track your refund status by going to 'My Orders', selecting the returned or cancelled order, and clicking on 'View Refund Details'. You will see the current stage and the expected credit date along with the bank reference number (ARN) once processed.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["refund", "status", "track", "ARN", "check"]
+    }
+  },
+  {
+    "faq_id": "FAQ_REFUND_ELIGIBILITY",
+    "category": "Refund Eligibility",
+    "canonical_question": "What are the conditions for an item to be eligible for a full refund?",
+    "approved_answer": "An item is eligible for a full refund if it is returned within the 7-day return window, is unused and unwashed, and includes all original tags, manuals, accessories, and intact manufacturer packaging.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["refund", "eligibility", "conditions", "tags", "packaging"]
+    }
+  },
+  {
+    "faq_id": "FAQ_REFUND_NON_REFUNDABLE",
+    "category": "Refund Eligibility",
+    "canonical_question": "Which items are non-refundable?",
+    "approved_answer": "Personal care and hygiene products, innerwear, perishable goods, customized items, digital gift cards, and final-sale clearance items are strictly non-refundable unless they arrive damaged or defective.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["non-refundable", "hygiene", "clearance", "gift card", "exceptions"]
+    }
+  },
+  {
+    "faq_id": "FAQ_CANCEL_BEFORE_DISPATCH",
+    "category": "Order Cancellation",
+    "canonical_question": "Can I cancel my order before it has been shipped?",
+    "approved_answer": "Yes, you can cancel your order anytime before it is dispatched by visiting 'My Orders', selecting the order, and clicking 'Cancel Order'. A full refund for prepaid orders is initiated immediately.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["cancel", "before dispatch", "before shipping", "order"]
+    }
+  },
+  {
+    "faq_id": "FAQ_CANCEL_AFTER_DISPATCH",
+    "category": "Order Cancellation",
+    "canonical_question": "Can I cancel an order that has already been shipped?",
+    "approved_answer": "Orders that have already been dispatched cannot be cancelled online. However, you may refuse delivery at your doorstep when the courier arrives, and your refund will be processed once the parcel returns to our warehouse.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["cancel", "after dispatch", "shipped", "in transit", "refuse delivery"]
+    }
+  },
+  {
+    "faq_id": "FAQ_TRACK_SHIPMENT",
+    "category": "Order Tracking",
+    "canonical_question": "How do I track my order shipment?",
+    "approved_answer": "Once your order is dispatched, we send a tracking ID and link via SMS and email. You can also view live courier updates anytime under 'My Orders' -> 'Track Package'.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["track", "shipment", "tracking id", "courier", "location"]
+    }
+  },
+  {
+    "faq_id": "FAQ_TRACK_DELAYED",
+    "category": "Order Tracking",
+    "canonical_question": "What should I do if my order tracking has not updated for more than 48 hours?",
+    "approved_answer": "If your tracking status remains unchanged for over 48 hours or has passed the estimated delivery date, please contact our support team with your order ID so we can escalate the issue with the courier partner.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["tracking", "stuck", "delayed", "48 hours", "not updating"]
+    }
+  },
+  {
+    "faq_id": "FAQ_DELIVERY_STANDARD",
+    "category": "Delivery Timelines",
+    "canonical_question": "How long does standard delivery take?",
+    "approved_answer": "Standard delivery takes 3 to 5 business days for metro cities and 5 to 7 business days for other serviceable pin codes. Orders placed after 4:00 PM are processed on the next business day.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["standard delivery", "how long", "days", "timeline"]
+    }
+  },
+  {
+    "faq_id": "FAQ_DELIVERY_EXPEDITED",
+    "category": "Delivery Timelines",
+    "canonical_question": "Do you offer same-day or express delivery?",
+    "approved_answer": "Yes, express next-day delivery is available on eligible items in select metro pin codes for an additional fee of ₹99. If eligible, you will see the 'Express Delivery' option at checkout.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["express", "same-day", "next-day", "fast delivery"]
+    }
+  },
+  {
+    "faq_id": "FAQ_SHIPPING_FEES",
+    "category": "Shipping Charges",
+    "canonical_question": "What are the shipping charges and how do I get free shipping?",
+    "approved_answer": "Orders of ₹499 or above qualify for free standard shipping. For orders below ₹499, a flat shipping fee of ₹49 is applied at checkout.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["shipping charges", "delivery fee", "free shipping", "499"]
+    }
+  },
+  {
+    "faq_id": "FAQ_SHIPPING_COD_CHARGES",
+    "category": "Shipping Charges",
+    "canonical_question": "Is there an extra fee for Cash on Delivery orders?",
+    "approved_answer": "Yes, a non-refundable Cash on Delivery (COD) convenience fee of ₹30 is charged per order to cover cash-handling costs. You can avoid this fee by paying online via UPI, card, or net banking.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["COD", "cash on delivery", "extra fee", "convenience charge"]
+    }
+  },
+  {
+    "faq_id": "FAQ_RETURN_WINDOW",
+    "category": "Return Policy",
+    "canonical_question": "How many days do I have to return a product?",
+    "approved_answer": "You can initiate a return within 7 calendar days from the date of delivery via the 'My Orders' section, provided the item meets our return eligibility guidelines.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["return window", "7 days", "return policy", "deadline"]
+    }
+  },
+  {
+    "faq_id": "FAQ_RETURN_PICKUP",
+    "category": "Return Policy",
+    "canonical_question": "How does the return pickup process work?",
+    "approved_answer": "After you submit a return request, a courier executive will be scheduled to pick up the item from your delivery address within 2 to 3 business days. Please keep the product packed in its original box with all tags intact.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["return pickup", "reverse pickup", "courier", "collect"]
+    }
+  },
+  {
+    "faq_id": "FAQ_EXCHANGE_SIZE_DEFECT",
+    "category": "Exchange Policy",
+    "canonical_question": "Can I exchange an item for a different size or if it is defective?",
+    "approved_answer": "Yes, you can request a free size exchange or replacement for a defective item within 7 days of delivery from 'My Orders', subject to stock availability of the requested size or variant.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["exchange", "size", "defective", "replacement"]
+    }
+  },
+  {
+    "faq_id": "FAQ_EXCHANGE_DIFFERENT_ITEM",
+    "category": "Exchange Policy",
+    "canonical_question": "Can I exchange my product for a completely different item?",
+    "approved_answer": "Direct exchanges are only supported for a different size or color of the exact same product. If you want a completely different product, please return the current item for a refund and place a new order.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["exchange", "different item", "another product", "swap"]
+    }
+  },
+  {
+    "faq_id": "FAQ_PAYMENT_DEBITED_FAILED",
+    "category": "Payment Failures",
+    "canonical_question": "Money was deducted from my bank account, but my order shows failed. What should I do?",
+    "approved_answer": "If your payment failed after money was debited, the amount is automatically reversed by your bank within 3 to 5 business days. You do not need to contact support unless the refund has not arrived after 5 business days.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["payment failed", "money deducted", "debited", "auto refund"]
+    }
+  },
+  {
+    "faq_id": "FAQ_PAYMENT_RETRY",
+    "category": "Payment Failures",
+    "canonical_question": "How can I retry a failed payment without placing a duplicate order?",
+    "approved_answer": "Go to 'My Orders', open the order marked 'Payment Pending' or 'Payment Failed', and click 'Retry Payment' within 30 minutes of placing the order to complete the transaction without creating a duplicate order.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["retry payment", "pending payment", "duplicate order"]
+    }
+  },
+  {
+    "faq_id": "FAQ_PAYMENT_MODES",
+    "category": "Payment Methods",
+    "canonical_question": "What payment methods do you accept?",
+    "approved_answer": "We accept UPI (Google Pay, PhonePe, Paytm), credit and debit cards (Visa, Mastercard, RuPay), net banking across major Indian banks, digital wallets, and Cash on Delivery (COD) for eligible orders.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["payment methods", "UPI", "cards", "net banking", "wallets"]
+    }
+  },
+  {
+    "faq_id": "FAQ_PAYMENT_COD_TERMS",
+    "category": "Payment Methods",
+    "canonical_question": "What are the eligibility limits and rules for Cash on Delivery?",
+    "approved_answer": "Cash on Delivery (COD) is available for orders between ₹199 and ₹10,000 in serviceable pin codes. You can pay via cash or UPI to the delivery executive at the time of delivery.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["COD", "limit", "eligibility", "maximum", "cash"]
+    }
+  },
+  {
+    "faq_id": "FAQ_ACCOUNT_CHANGE_EMAIL",
+    "category": "Account Management",
+    "canonical_question": "How do I update my email address or phone number on my account?",
+    "approved_answer": "Log in to your account, navigate to 'Account Settings' -> 'Profile Details', click 'Edit' next to your email or phone number, and complete the OTP verification to save your new contact details.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["change email", "update phone", "profile", "OTP"]
+    }
+  },
+  {
+    "faq_id": "FAQ_ACCOUNT_DELETE",
+    "category": "Account Management",
+    "canonical_question": "How can I permanently delete my account?",
+    "approved_answer": "To permanently delete your account, go to 'Account Settings' -> 'Privacy & Data' and select 'Request Account Deletion'. Please ensure you have no active orders or pending refunds, as deletion is irreversible.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["delete account", "deactivate", "remove account", "privacy"]
+    }
+  },
+  {
+    "faq_id": "FAQ_OFFER_COUPON_APPLY",
+    "category": "Offers & Discounts",
+    "canonical_question": "How do I apply a promo code and why might a coupon fail?",
+    "approved_answer": "Enter your promo code in the 'Apply Coupon' box on the cart or checkout page before payment. Coupons may fail if the minimum cart value is not met, the code has expired, or the items are excluded from promotions.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["coupon", "promo code", "discount", "not working", "apply"]
+    }
+  },
+  {
+    "faq_id": "FAQ_OFFER_CASHBACK",
+    "category": "Offers & Discounts",
+    "canonical_question": "When is promotional cashback credited to my wallet?",
+    "approved_answer": "Promotional cashback is credited to your store wallet within 48 hours after the order's 7-day return window expires, provided the order was not cancelled or returned.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["cashback", "wallet", "credit", "offer"]
+    }
+  },
+  {
+    "faq_id": "FAQ_STOCK_NOTIFY",
+    "category": "Product Availability",
+    "canonical_question": "How can I get notified when an out-of-stock item is available again?",
+    "approved_answer": "On the product page of an out-of-stock item, click the 'Notify Me' button and enter your email or phone number. We will send you an alert as soon as the item is restocked.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["out of stock", "restock", "notify me", "available"]
+    }
+  },
+  {
+    "faq_id": "FAQ_STOCK_PREORDER",
+    "category": "Product Availability",
+    "canonical_question": "How do pre-order items work and when are they shipped?",
+    "approved_answer": "Pre-order items are reserved for you upon full payment and are shipped on the official release date shown on the product page. Standard delivery timelines apply from the dispatch date.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["pre-order", "release date", "reserve", "shipped"]
+    }
+  },
+  {
+    "faq_id": "FAQ_WARRANTY_CLAIM",
+    "category": "Warranty & Damage",
+    "canonical_question": "How do I claim a manufacturer warranty on a product?",
+    "approved_answer": "For products covered by a brand warranty, please download your tax invoice from 'My Orders' and contact the manufacturer's authorized service center directly using the invoice and serial number.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["warranty", "claim", "service center", "invoice"]
+    }
+  },
+  {
+    "faq_id": "FAQ_DAMAGED_ON_ARRIVAL",
+    "category": "Warranty & Damage",
+    "canonical_question": "What should I do if my order arrives damaged or tampered with?",
+    "approved_answer": "If your parcel arrives damaged, broken, or missing items, please take clear photos of the packaging and product and report the issue under 'My Orders' -> 'Report Damage' within 24 hours of delivery for an immediate replacement or refund.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["damaged", "broken", "tampered", "24 hours", "missing item"]
+    }
+  },
+  {
+    "faq_id": "FAQ_SUPPORT_HOURS",
+    "category": "Customer Support",
+    "canonical_question": "What are your customer support hours and how can I contact you?",
+    "approved_answer": "Our customer support team is available Monday to Sunday from 8:00 AM to 10:00 PM IST via live chat in the app, email at support@example-shop.com, or phone at 1800-000-0000.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["customer support", "hours", "contact", "phone", "email"]
+    }
+  },
+  {
+    "faq_id": "FAQ_SUPPORT_ESCALATION",
+    "category": "Customer Support",
+    "canonical_question": "How do I escalate an unresolved customer support ticket?",
+    "approved_answer": "If your support ticket remains unresolved for more than 48 hours, reply to the ticket email or use the 'Escalate to Grievance Officer' option in the Help Center with your ticket ID for priority review within 24 hours.",
+    "language": "en",
+    "version": "1.0",
+    "updated_at": "2026-11-28T00:00:00Z",
+    "expires_at": null,
+    "metadata": {
+      "tenant_id": "ecommerce_default",
+      "author": "support-ops",
+      "keywords": ["escalate", "unresolved", "grievance", "complaint", "ticket"]
+    }
+  }
+]
+
