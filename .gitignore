@@ -1,9 +1,29 @@
-.agents
+# Virtual environments
 .venv/
+venv/
+ENV/
+
+# Python bytecode & packaging
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Testing & linters
 .pytest_cache/
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Agent / Editor / OS
+.agents/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
