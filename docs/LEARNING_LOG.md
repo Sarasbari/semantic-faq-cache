@@ -120,3 +120,35 @@
   - English (`n=60`): `TP=8, FP=2, FN=16, TN=34` (`Prec=0.8000`, `Rec=0.3333`)
   - Hindi (`n=12`): `TP=2, FP=0, FN=7, TN=3` (`Prec=1.0000`, `Rec=0.2222`)
   - Hinglish (`n=28`): `TP=1, FP=0, FN=15, TN=12` (`Prec=1.0000`, `Rec=0.0625`)
+
+
+---
+
+# Milestone 6: LLM Integration & Cache Manager
+
+## Concepts learned
+- **Provider abstraction (`LLMProvider`):** Decouples `SemanticCacheManager` from specific LLM backends (`OllamaProvider`, `OpenAICompatibleProvider`, `MockLLMProvider`).
+- **Controlled fallback & V1 invariant:** Cache misses route to the LLM with a strict anti-hallucination system prompt, and LLM outputs are never auto-inserted into the approved FAQ index.
+- **Graceful degradation & TTL hygiene:** Expired FAQs (`expires_at <= now`) are excluded at index build time, and `LLMProviderError` degrades safely to `SAFE_FALLBACK_MESSAGE`.
+
+## Important components
+- `src/semantic_cache/llm_provider.py`: `LLMProvider`, `LLMResponse`, `LLMProviderError`, `MockLLMProvider`, `OllamaProvider`, `OpenAICompatibleProvider`.
+- `src/semantic_cache/cache_manager.py`: `CacheResponse`, `SemanticCacheManager.query()`.
+- `.env.example`: Environment configuration template for thresholds and LLM providers.
+
+
+
+---
+
+# Milestone 7: API, Observability & Live Benchmarking
+
+## Concepts learned
+- **FastAPI `lifespan`:** Loads and warms up `SentenceTransformer` + FAISS once at startup rather than per HTTP request.
+- **Consumer-safe API contracts:** `QueryResponse` exposes `answer`, `decision`, `cache_hit`, `matched_faq_id`, `similarity`, and `latency_ms` while keeping internal debug fields (`margin`, `reason`, vector positions) in server-side logs only.
+- **PII Redaction:** `redact_pii()` masks emails, 10-digit phone numbers, and order IDs (`ORD-...`) before writing JSONL telemetry to `logs/requests.jsonl`.
+
+## Live Benchmark Results (Groq `openai/gpt-oss-20b`, 16-query holdout sample)
+- **Direct LLM (no cache):** `p50 = 645.39 ms`, `p95 = 2100.15 ms`, `mean = 807.95 ms`, `total_tokens = 5053`, `errors = 0`.
+- **Semantic Cache Hit only:** `p50 = 5.18 ms`, `p95 = 5.24 ms`, `0 tokens` (~125x faster than Direct LLM p50).
+- **Semantic Cache Miss only:** `p50 = 721.94 ms`, `p95 = 1748.67 ms`, `mean = 857.30 ms`.
+- **Overall Hybrid Workload:** `accepted_hits = 2`, `correct_hits = 2`, `llm_call_reduction_pct = 12.5%`, `total_tokens = 4633`.
