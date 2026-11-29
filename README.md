@@ -22,6 +22,11 @@ The core engineering objective is to **maximize correct cache reuse while aggres
 
 ## 3. Architecture Diagram
 
+![Semantic FAQ Cache — System Architecture (v1)](docs/images/system_architecture_v1.jpg)
+
+<details>
+<summary>View Mermaid Decision-Flow Diagram</summary>
+
 ```mermaid
 flowchart TD
     A["Incoming Question (POST /query)"] --> B["Input Validation & Preprocessing"]
@@ -37,6 +42,8 @@ flowchart TD
     I -- No --> M
     I -- Yes --> J["CACHE HIT -> Return Approved FAQ Answer"]
 ```
+
+</details>
 
 ## 4. Request Lifecycle
 
@@ -165,3 +172,7 @@ curl -X POST http://127.0.0.1:8000/query \
 - **M9 Production Extension**: Redis + RedisVL `SemanticCache` with distributed TTL and tenant-isolated namespaces.
 - **Hinglish Retrieval**: Add canonical Hinglish variants per FAQ or fine-tune/evaluate Hinglish-capable multilingual embeddings.
 - **Version 2 Dynamic Cache**: Cache approved LLM fallback responses with strict admission rules and TTL.
+
+### Planned Version 2 Architecture (Future Implementation)
+
+![Semantic FAQ Cache — Full System Architecture (V1 Implemented + V2 Roadmap)](docs/images/system_architecture_v2_roadmap.jpg)
