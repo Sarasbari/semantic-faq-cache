@@ -1,7 +1,8 @@
-# Virtual environments
+# Virtual environments & secrets
 .venv/
 venv/
 ENV/
+.env
 
 # Python bytecode & packaging
 __pycache__/
@@ -18,6 +19,9 @@ dist/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+
+# Logs
+logs/
 
 # Agent / Editor / OS
 .agents/
