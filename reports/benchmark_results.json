@@ -1,0 +1,42 @@
+{
+  "workload_size": 16,
+  "llm_provider": "OpenAICompatibleProvider",
+  "llm_model": "openai/gpt-oss-20b",
+  "decision_config": {
+    "similarity_threshold": 0.75,
+    "min_margin": 0.03,
+    "enable_polarity_guard": true
+  },
+  "direct_llm": {
+    "count": 16,
+    "mean_ms": 807.95,
+    "p50_ms": 645.39,
+    "p95_ms": 2100.15,
+    "total_tokens": 5053,
+    "errors": 0
+  },
+  "semantic_cache_overall": {
+    "count": 16,
+    "mean_ms": 750.79,
+    "p50_ms": 698.57,
+    "p95_ms": 1740.29,
+    "total_tokens": 4633,
+    "accepted_hits": 2,
+    "correct_hits": 2,
+    "llm_calls_made": 14,
+    "llm_call_reduction_pct": 12.5,
+    "correct_cache_reuse_pct": 12.5
+  },
+  "semantic_cache_hit_only": {
+    "count": 2,
+    "mean_ms": 5.18,
+    "p50_ms": 5.18,
+    "p95_ms": 5.24
+  },
+  "semantic_cache_miss_only": {
+    "count": 14,
+    "mean_ms": 857.3,
+    "p50_ms": 721.94,
+    "p95_ms": 1748.67
+  }
+}
