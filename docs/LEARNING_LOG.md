@@ -63,3 +63,60 @@
   - `hard_negative_negation` (`n=6`): `mean = 0.522`, `max = 0.635`, `margin_mean = 0.052`
   - `hard_negative_out_of_scope` (`n=12`): `mean = 0.468`, `max = 0.731`, `margin_mean = 0.035`
 - **Key observation:** `ambiguous` and `out_of_scope` queries have noticeably smaller top-1-minus-top-2 margins (`0.052`, `0.035`) than `positive_paraphrase` (`0.108`), while `hard_negative_stage_mismatch` reaches up to `0.875`.
+
+
+---
+
+# Milestone 3: Vector Store (FAISS)
+
+## Concepts learned
+- **`faiss.IndexFlatIP`:** Exact brute-force inner-product search ($\mathcal{O}(N \cdot d)$). With $L_2$-normalized vectors, inner product equals cosine similarity.
+- **Positional vs. Business IDs:** FAISS indexes vectors by sequential 0-based integer positions (`0..N-1`). Business IDs (`"FAQ_REFUND_TIMELINE"`) and metadata must be stored in an explicit mapping (`_records[idx]`).
+- **Memory layout:** FAISS expects C-contiguous `float32` 2D arrays (`np.ascontiguousarray(..., dtype=np.float32)`).
+
+## Important components (`src/semantic_cache/vector_store.py`)
+- `SearchCandidate` — immutable dataclass holding `faq_id`, `canonical_question`, `approved_answer`, `category`, `version`, `similarity`, and `index_position`.
+- `FaissVectorStore` — wraps `faiss.IndexFlatIP(dimension)`, tracks `model_name`, validates shapes/counts in `add_items()`, and maps top-K search results back to `SearchCandidate`s.
+
+## Verification
+- Verified `FaissVectorStore.search()` matches M2's NumPy `rank_candidates()` oracle on random 384-d unit vectors (`atol=1e-5`).
+- Verified all 21 unit tests pass across `test_embeddings.py`, `test_similarity.py`, and `test_vector_store.py`.
+
+
+---
+
+# Milestone 4: Decision Engine & Guards
+
+## Concepts learned
+- **Application-level Decision Engine:** Decoupled from FAISS so safety rules can be configured, tested, and ablated independently of vector retrieval.
+- **Three-stage safety gating:** (1) similarity threshold ($\text{sim}_1 \ge \tau$), (2) top-two margin ($\text{sim}_1 - \text{sim}_2 \ge \delta$), and (3) polarity/negation mismatch check.
+- **Word-boundary tokenization for Unicode:** Using whitespace splitting + boundary punctuation stripping preserves Devanagari combining marks (`नहीं`) and English contractions (`don't`), avoiding regex `\w+` splitting bugs.
+
+## Important components
+- `src/semantic_cache/guards.py`: `find_negation_tokens()`, `check_polarity_mismatch()` across English, Hinglish, and Hindi.
+- `src/semantic_cache/decision_engine.py`: `DecisionConfig`, `DecisionResult`, `DecisionEngine.evaluate()`.
+
+## Known limitations
+- The keyword-based polarity guard is a conservative heuristic, not a full NLI parser; queries using negation affirmatively (e.g., *"hasn't shipped yet"* vs *"before it has been shipped"*) can be rejected as false negatives. We will measure this exact trade-off in M5.
+
+
+---
+
+# Milestone 5: Evaluation Engine
+
+## Concepts learned
+- **Retrieval-aware confusion matrix:** A predicted `hit` on a positive query is a `TP` only if `matched_faq_id == expected_faq_id`; otherwise it is a `wrong_faq_hit` (`FP`).
+- **Threshold selection & holdout discipline:** Swept thresholds and guard ablations on `data/eval_dev.jsonl` (`reports/threshold_sweep.csv`), froze `DecisionConfig(similarity_threshold=0.75, min_margin=0.03, enable_polarity_guard=True)`, and evaluated once on `data/eval_test.jsonl`.
+
+## Dev Sweep Takeaways (`data/eval_dev.jsonl`)
+- **Polarity guard ablation:** At `0.75`, `0.80`, and `0.85`, enabling the polarity guard eliminated 1 `wrong_faq_hit` (`1 -> 0`) with 0 loss in `correct_hits`.
+- **Margin ablation:** At `0.75`, adding `min_margin=0.03` reduced `unknown_false_hits` from `3 -> 1`, raising Precision from `0.8125` to `0.9167` (`Recall = 0.2200`, `False Hit Rate = 0.0200`).
+
+## Frozen Holdout Results (`data/eval_test.jsonl`, n=100)
+- **Config:** `threshold=0.75`, `min_margin=0.03`, `polarity_guard=True`
+- **Overall:** `TP=11`, `WrongFAQ=1`, `UnknownFalseHit=1`, `FN=38`, `TN=49` | **Precision:** `0.8462` | **Recall:** `0.2245` | **False Hit Rate:** `0.0392`
+- **Latency (after warmup):** `p50 = 4.96 ms`, `p95 = 5.87 ms`
+- **By Language:**
+  - English (`n=60`): `TP=8, FP=2, FN=16, TN=34` (`Prec=0.8000`, `Rec=0.3333`)
+  - Hindi (`n=12`): `TP=2, FP=0, FN=7, TN=3` (`Prec=1.0000`, `Rec=0.2222`)
+  - Hinglish (`n=28`): `TP=1, FP=0, FN=15, TN=12` (`Prec=1.0000`, `Rec=0.0625`)
