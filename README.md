@@ -112,7 +112,9 @@ Full CSV available in [`reports/threshold_sweep.csv`](reports/threshold_sweep.cs
 - **Overall (`n=100`):** `TP=11`, `WrongFAQ=1`, `UnknownFalseHit=1`, `FN=38`, `TN=49` | **Precision: 84.62%** | **Recall: 22.45%** | **False Hit Rate: 3.92%** | `p50=4.96 ms`, `p95=5.87 ms`.
 - **By Language:** English (`Prec=0.8000, Rec=0.3333`), Hindi (`Prec=1.0000, Rec=0.2222`), Hinglish (`Prec=1.0000, Rec=0.0625`).
 
-## 11. Benchmark Results (`reports/benchmark_results.json`)
+## 11. Benchmark Results
+
+### Version 1 — Approved FAQ Cache (`reports/benchmark_results.json`)
 
 Measured on a 16-query holdout workload (`openai/gpt-oss-20b` on Groq, after warmup):
 
@@ -122,6 +124,19 @@ Measured on a 16-query holdout workload (`openai/gpt-oss-20b` on Groq, after war
 | Semantic Cache Hit only | 2 | 5.18 | 5.18 | 5.24 | 0 |
 | Semantic Cache Miss only | 14 | 857.30 | 721.94 | 1748.67 | 4633 |
 | Hybrid Cache Overall | 16 | 750.79 | 698.57 | 1740.29 | 4633 |
+
+### Version 2 — Two-Tier Dynamic Redis Cache (`reports/benchmark_v2_results.json`)
+
+Measured on a 16-query 2-pass workload (`openai/gpt-oss-20b` on Groq + live Redis Stack on `localhost:6379`, `0` errors across all 3 pipelines):
+
+| Pipeline | Mean (ms) | p50 (ms) | p95 (ms) | Total Tokens | Cache Hits | LLM Calls Made | LLM Call Reduction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Direct Groq LLM | 677.32 | 626.53 | 938.56 | 4595 | 0 | 16 | 0.0% |
+| V1 (Tier 1 FAISS only) | 573.15 | 667.09 | 897.16 | 3939 | 3 | 13 | 18.75% |
+| **V2 (Tier 1 FAISS + Tier 2 Redis)** | **431.45** | **598.72** | **754.13** | **3004** | **5** (`3` T1 + `2` T2) | **11** | **31.25%** |
+
+- **Admission & PII Safety:** `7` safe out-of-catalog responses were admitted to Redis Tier 2 (`admitted_to_tier2 = 7`), and all `4` queries containing order IDs or emails were blocked (`pii_blocked_from_tier2 = 4`).
+- **Token & Latency Savings:** V2 cut total tokens by **34.6%** vs. Direct Groq LLM (`3004` vs. `4595`) and reduced mean latency by **36.3%** (`431.45 ms` vs. `677.32 ms`).
 
 ## 12. Known Limitations
 

@@ -152,3 +152,29 @@
 - **Semantic Cache Hit only:** `p50 = 5.18 ms`, `p95 = 5.24 ms`, `0 tokens` (~125x faster than Direct LLM p50).
 - **Semantic Cache Miss only:** `p50 = 721.94 ms`, `p95 = 1748.67 ms`, `mean = 857.30 ms`.
 - **Overall Hybrid Workload:** `accepted_hits = 2`, `correct_hits = 2`, `llm_call_reduction_pct = 12.5%`, `total_tokens = 4633`.
+
+
+---
+
+# Milestone 9: Production Extension (Redis + RedisVL & Multi-Tenancy)
+
+## Concepts learned
+- **Distributed vs. In-Process Vector Stores:** FAISS (`IndexFlatIP`) is sub-millisecond in-process RAM, whereas Redis + RediSearch/RedisVL provides shared state across stateless FastAPI workers, native key TTL, and `@tenant_id` tag pre-filtering.
+- **Multi-Tenant Isolation:** Both `FaissVectorStore` and `RedisVectorStore` enforce `tenant_id` isolation so Tenant A can never retrieve Tenant B's answers.
+- **Cosine Distance vs. Similarity:** RediSearch returns `vector_distance = 1 - cosine_similarity`; `RedisVectorStore` converts it back to `1.0 - distance` to preserve `DecisionEngine`'s `[0.0, 1.0]` contract.
+
+## Important components
+- `src/semantic_cache/vector_store.py`: Added `tenant_id` extraction and `search(..., tenant_id=...)` isolation.
+- `src/semantic_cache/redis_store.py`: `build_redis_schema()` and `RedisVectorStore` (`add_items` with TTL, `search` with `Tag("tenant_id")`, `invalidate_faq`).
+- `docs/FAISS_VS_REDIS.md`: Architectural trade-off matrix comparing FAISS vs. Redis + RedisVL.
+
+
+
+---
+
+# Version 2: Dynamic Semantic Response Cache
+
+## Architecture
+- **Two-tier lookup:** Tier 1 searches the 30 curated FAQs (`FaissVectorStore`); only on a Tier 1 miss does Tier 2 search previously cached LLM responses (`RedisVectorStore` with TTL + `tenant_id`).
+- **Cache-admission safety (`src/semantic_cache/admission.py`):** Rejects `safe_fallback` errors, short/long outliers, and any query or answer containing PII (emails, phone numbers, order IDs).
+- **Live Redis Stack verification:** Verified `DynamicCacheManager` end-to-end against `redis/redis-stack-server` on `localhost:6379` (Tier 1 priority, Tier 2 admission & repeat hit with 0 LLM calls, PII rejection, and automatic 3s TTL expiration).
