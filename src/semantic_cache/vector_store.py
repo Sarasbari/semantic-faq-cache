@@ -1,4 +1,4 @@
-"""FAISS vector store wrapper with explicit FAQ metadata mapping for M3."""
+"""FAISS vector store wrapper with explicit FAQ metadata and tenant mapping."""
 
 from __future__ import annotations
 
@@ -20,6 +20,15 @@ class SearchCandidate:
     version: str
     similarity: float
     index_position: int
+    tenant_id: str = "ecommerce_default"
+
+
+def _extract_tenant_id(record: dict[str, Any]) -> str:
+    """Extract tenant_id from top-level record or nested metadata."""
+    if "tenant_id" in record and record["tenant_id"]:
+        return str(record["tenant_id"])
+    meta = record.get("metadata") or {}
+    return str(meta.get("tenant_id", "ecommerce_default"))
 
 
 class FaissVectorStore:
@@ -63,8 +72,13 @@ class FaissVectorStore:
         self.index.add(vecs)
         self._records.extend(records)
 
-    def search(self, query_embedding: np.ndarray, top_k: int = 2) -> list[SearchCandidate]:
-        """Search for the top-K nearest FAQ candidates for a normalized query vector."""
+    def search(
+        self,
+        query_embedding: np.ndarray,
+        top_k: int = 2,
+        tenant_id: str | None = None,
+    ) -> list[SearchCandidate]:
+        """Search for the top-K nearest FAQ candidates, optionally isolated by tenant_id."""
         if self.size == 0:
             raise RuntimeError("Vector store is empty. Add FAQ items before searching.")
         if top_k < 1:
@@ -76,7 +90,8 @@ class FaissVectorStore:
                 f"Expected 1D query vector of length {self.dimension}, got shape {q.shape}."
             )
 
-        k = min(top_k, self.size)
+        # When filtering by tenant_id, scan all indexed rows so top_k per tenant isn't truncated.
+        k = self.size if tenant_id is not None else min(top_k, self.size)
         scores, indices = self.index.search(q.reshape(1, self.dimension), k)
 
         candidates: list[SearchCandidate] = []
@@ -84,6 +99,9 @@ class FaissVectorStore:
             if idx < 0:
                 continue
             record = self._records[int(idx)]
+            rec_tenant = _extract_tenant_id(record)
+            if tenant_id is not None and rec_tenant != tenant_id:
+                continue
             candidates.append(
                 SearchCandidate(
                     faq_id=record["faq_id"],
@@ -93,7 +111,9 @@ class FaissVectorStore:
                     version=record.get("version", "1.0"),
                     similarity=float(np.clip(score, -1.0, 1.0)),
                     index_position=int(idx),
+                    tenant_id=rec_tenant,
                 )
             )
+            if len(candidates) >= top_k:
+                break
         return candidates
-
