@@ -1,0 +1,38 @@
+{
+  "workload_size": 16,
+  "llm_model": "openai/gpt-oss-20b",
+  "direct_llm": {
+    "count": 16,
+    "mean_ms": 677.32,
+    "p50_ms": 626.53,
+    "p95_ms": 938.56,
+    "total_tokens": 4595,
+    "errors": 0
+  },
+  "v1_approved_faq_only": {
+    "count": 16,
+    "mean_ms": 573.15,
+    "p50_ms": 667.09,
+    "p95_ms": 897.16,
+    "total_tokens": 3939,
+    "cache_hits": 3,
+    "llm_calls_made": 13,
+    "fallback_errors": 0,
+    "llm_call_reduction_pct": 18.75
+  },
+  "v2_two_tier_dynamic_redis": {
+    "count": 16,
+    "mean_ms": 431.45,
+    "p50_ms": 598.72,
+    "p95_ms": 754.13,
+    "total_tokens": 3004,
+    "tier1_hits": 3,
+    "tier2_dynamic_hits": 2,
+    "total_cache_hits": 5,
+    "llm_calls_made": 11,
+    "fallback_errors": 0,
+    "admitted_to_tier2": 7,
+    "pii_blocked_from_tier2": 4,
+    "llm_call_reduction_pct": 31.25
+  }
+}
